@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Summer Spa Getaways — The Art of Relaxation</title>
+<meta name="description" content="Summer Spa Getaways — luxury spa and wellness retreats. Massage, facials, thermal therapy and curated wellness experiences." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234A4039'/%3E%3Cpath d='M16 6c-3 4-3 9 0 13 3-4 3-9 0-13z' fill='%23CDD2C7'/%3E%3Cpath d='M16 19c-4-1.5-8 0-10 4 4 1.5 8 0 10-4z' fill='%23CDD2C7' opacity='.65'/%3E%3Cpath d='M16 19c4-1.5 8 0 10 4-4 1.5-8 0-10-4z' fill='%23CDD2C7' opacity='.65'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ─────────────── design tokens ─────────────── */
+:root {
+  --cream:      #F4EFE9;   /* page background */
+  --cream-2:    #EFE8DF;   /* alt surface */
+  --taupe:      #4A4039;   /* deep brown section */
+  --taupe-soft: #6B5F55;
+  --sage:       #CDD2C7;   /* muted green */
+  --sage-deep:  #B9C0B0;
+  --ink:        #34302B;
+  --ink-soft:   #756A60;
+  --line:       #DDD3C7;
+  --on-dark:    #F4EFE9;
+  --on-dark-soft:#C9BFB4;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body:    "Jost", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 56px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+h1 i, h2 i, h3 i { font-weight: 400; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* serif display heading */
+.display {
+  font-size: clamp(2.4rem, 6.5vw, 5rem);
+  letter-spacing: 0.02em;
+}
+.display .alt { font-style: italic; }
+
+/* pill / outline button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  padding: 16px 38px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: background .35s ease, color .35s ease;
+}
+.btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.btn--light:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.btn--solid { background: var(--taupe); color: var(--cream); border-color: var(--taupe); }
+.btn--solid:hover { background: var(--ink); border-color: var(--ink); }
+
+/* ─────────────── nav ─────────────── */
+header.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(244,239,233,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 18px var(--gutter);
+}
+.nav__links { display: flex; gap: 36px; }
+.nav__links a {
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft);
+  transition: color .25s;
+}
+.nav__links a:hover { color: var(--ink); }
+.nav__links--right { justify-content: flex-end; }
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.18em;
+  text-align: center;
+  white-space: nowrap;
+}
+.nav__toggle { display: none; }
+
+/* ─────────────── hero (cinematic full-bleed) ─────────────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;          /* content rests in the lower third */
+  justify-content: center;
+  overflow: hidden;
+  background: #221E1A;
+  color: var(--on-dark);
+}
+.hero__bg { position: absolute; inset: 0; z-index: 0; }
+.hero__photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+.hero__photo--a { animation: kenburnsA 24s ease-in-out infinite alternate; }
+.hero__photo--b { opacity: 0; animation: kenburnsB 24s ease-in-out infinite alternate, heroFade 20s ease-in-out infinite; }
+@keyframes kenburnsA { from { transform: scale(1.03) translate(0,0); } to { transform: scale(1.16) translate(-1.6%, -1.4%); } }
+@keyframes kenburnsB { from { transform: scale(1.16) translate(1.6%, 1%); } to { transform: scale(1.03) translate(0,0); } }
+@keyframes heroFade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+
+.hero__overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(26,22,18,.42) 0%, rgba(26,22,18,0) 26%, rgba(26,22,18,.10) 52%, rgba(26,22,18,.86) 100%),
+    radial-gradient(120% 75% at 50% 122%, rgba(26,22,18,.55), transparent 60%);
+}
+.hero__inner {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding-top: 40px;
+  padding-bottom: clamp(72px, 13vh, 150px);
+}
+.hero__eyebrow {
+  display: block;
+  margin-bottom: 24px;
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  color: var(--on-dark-soft);
+}
+.hero__title {
+  font-size: clamp(2.9rem, 9.2vw, 7.4rem);
+  letter-spacing: 0.015em;
+  line-height: 0.98;
+  color: #fff;
+  text-shadow: 0 2px 50px rgba(0,0,0,.4);
+}
+.hero__title .alt { font-style: italic; display: inline-block; }
+.hero__lead {
+  max-width: 48ch;
+  margin: 28px auto 0;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: rgba(244,239,233,.88);
+}
+.hero__cta {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+/* light buttons over the dark photo */
+.hero .btn { color: var(--on-dark); border-color: rgba(244,239,233,.55); }
+.hero .btn:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.hero .btn--solid { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.hero .btn--solid:hover { background: transparent; color: var(--cream); border-color: var(--cream); }
+
+.hero__scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(244,239,233,.78);
+}
+.hero__scroll span {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(rgba(244,239,233,.9), transparent);
+  animation: scrollLine 2.2s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(.4); opacity: .4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+/* ─────────────── experiences (dark band) ─────────────── */
+.experience { background: var(--taupe); color: var(--on-dark); }
+.experience__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  min-height: 540px;
+}
+.experience__text { padding: clamp(48px, 7vw, 96px) var(--gutter); align-self: center; }
+.experience__text h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); color: var(--on-dark); }
+.experience__text p { margin-top: 26px; max-width: 30ch; color: var(--on-dark-soft); }
+.experience__media { position: relative; }
+.experience__media img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ─────────────── services grid ─────────────── */
+.services { padding: 0; }
+.services__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.cell { position: relative; min-height: 360px; overflow: hidden; }
+.cell--img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.cell--img:hover img { transform: scale(1.05); }
+.cell--text {
+  background: var(--cream);
+  padding: clamp(34px, 4vw, 54px);
+  display: flex; flex-direction: column; justify-content: center;
+  gap: 16px;
+}
+.cell--alt { background: var(--cream-2); }
+.cell--text h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  letter-spacing: 0.05em;
+}
+.cell--text p { color: var(--ink-soft); font-size: 15px; }
+.cell__num {
+  font-size: 11px; letter-spacing: 0.28em; color: var(--ink-soft); text-transform: uppercase;
+}
+
+/* ─────────────── section heading ─────────────── */
+.section { padding: clamp(64px, 9vw, 120px) 0; }
+.section__head { text-align: center; max-width: 720px; margin: 0 auto clamp(40px, 5vw, 64px); }
+.section__head .eyebrow { display: block; margin-bottom: 18px; }
+.section__head h2 { font-size: clamp(2rem, 5vw, 3.6rem); }
+.section__head p { margin-top: 20px; color: var(--ink-soft); }
+
+/* ─────────────── recent projects / portfolio ─────────────── */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+.card { display: flex; flex-direction: column; }
+.card__media { aspect-ratio: 4/5; overflow: hidden; margin-bottom: 22px; }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+.card:hover .card__media img { transform: scale(1.06); }
+.card__tag { font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-soft); }
+.card h3 { font-size: 1.7rem; margin: 10px 0; letter-spacing: 0.03em; }
+.card p { color: var(--ink-soft); font-size: 15px; }
+.card__link { margin-top: 16px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; border-bottom: 1px solid var(--line); padding-bottom: 6px; align-self: flex-start; transition: border-color .3s; }
+.card__link:hover { border-color: var(--ink); }
+
+/* portfolio masonry */
+.portfolio { background: var(--cream-2); }
+.masonry { columns: 3; column-gap: clamp(16px, 2.5vw, 28px); }
+.masonry figure { margin: 0 0 clamp(16px, 2.5vw, 28px); break-inside: avoid; overflow: hidden; position: relative; }
+.masonry img { width: 100%; height: auto; transition: transform 1s ease, filter .5s ease; }
+.masonry figure:hover img { transform: scale(1.05); }
+.masonry figcaption {
+  position: absolute; inset: auto 0 0 0;
+  padding: 26px 22px 18px;
+  background: linear-gradient(transparent, rgba(52,48,43,.78));
+  color: var(--on-dark);
+  font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+  opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s;
+}
+.masonry figure:hover figcaption { opacity: 1; transform: translateY(0); }
+
+/* ─────────────── testimonials ─────────────── */
+.testimonials { background: var(--sage); }
+.t-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 56px); }
+.t-card { display: flex; flex-direction: column; gap: 22px; }
+.t-card .quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+  line-height: 1.4;
+  font-style: italic;
+  color: var(--ink);
+}
+.t-card .who { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+.t-card .who img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
+.t-card .who .name { font-size: 13px; letter-spacing: 0.06em; }
+.t-card .who .role { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe-soft); }
+.stars { letter-spacing: 4px; color: var(--taupe); font-size: 13px; }
+
+/* ─────────────── closing CTA ─────────────── */
+.invite { background: var(--sage-deep); text-align: center; padding: clamp(72px, 11vw, 150px) 0; }
+.invite h2 { font-size: clamp(2.2rem, 6vw, 4.4rem); letter-spacing: 0.02em; }
+.invite p { max-width: 46ch; margin: 26px auto 40px; color: var(--ink-soft); }
+
+/* ─────────────── footer ─────────────── */
+footer { background: var(--taupe); color: var(--on-dark); padding: clamp(56px, 7vw, 88px) 0 36px; }
+.foot__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+.foot__brand { font-family: var(--font-display); font-size: 2rem; letter-spacing: 0.16em; }
+.foot__col h4 { font-family: var(--font-body); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--on-dark-soft); margin-bottom: 18px; font-weight: 400; }
+.foot__col a, .foot__col p { display: block; color: var(--on-dark-soft); font-size: 14px; margin-bottom: 10px; transition: color .25s; }
+.foot__col a:hover { color: var(--on-dark); }
+.foot__bottom { margin-top: clamp(40px, 5vw, 64px); padding-top: 24px; border-top: 1px solid rgba(244,239,233,.15); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--on-dark-soft); }
+
+/* ─────────────── reveal animation ─────────────── */
+/* Hidden only when JS is active; if scripts/CDN fail, content stays visible. */
+html.js .reveal,
+html.js [data-hero],
+html.js [data-stagger] > * { opacity: 0; }
+/* Failsafe: if Motion never initialises, force everything visible. */
+html.reveal-all .reveal,
+html.reveal-all [data-hero],
+html.reveal-all [data-stagger] > * { opacity: 1 !important; transform: none !important; }
+
+/* 3D tilt for cards */
+.cards, .services__row { perspective: 1200px; }
+.card, .cell--img { transform-style: preserve-3d; will-change: transform; }
+
+/* ─────────────── images: placeholder + fade-in on load ─────────────── */
+.experience__media,
+.cell--img,
+.card__media,
+.masonry figure {
+  background-color: var(--cream-2);
+  background-image: linear-gradient(120deg, var(--cream-2) 0%, #E3DACE 50%, var(--cream-2) 100%);
+}
+.experience__media img,
+.cell--img img,
+.card__media img,
+.masonry img { transition: transform 1.1s cubic-bezier(.16,1,.3,1); }
+html.js .experience__media img,
+html.js .cell--img img,
+html.js .card__media img,
+html.js .masonry img { opacity: 0; transition: opacity 1s ease, transform 1.1s cubic-bezier(.16,1,.3,1); }
+html.js img.is-loaded { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal,
+  html.js [data-hero],
+  html.js [data-stagger] > * { opacity: 1; }
+  html.js .experience__media img,
+  html.js .cell--img img,
+  html.js .card__media img,
+  html.js .masonry img { opacity: 1; }
+  .hero__photo { animation: none; }
+}
+
+/* ─────────────── responsive ─────────────── */
+@media (max-width: 900px) {
+  .nav__inner { grid-template-columns: auto 1fr auto; }
+  .nav__links { display: none; }
+  .nav__toggle { display: inline-flex; justify-self: end; flex-direction: column; gap: 5px; padding: 8px; }
+  .nav__toggle span { width: 24px; height: 1.5px; background: var(--ink); }
+  .brand { text-align: left; }
+  .nav__mobile {
+    display: none; flex-direction: column; gap: 4px;
+    padding: 12px var(--gutter) 24px; border-top: 1px solid var(--line);
+  }
+  .nav__mobile.open { display: flex; }
+  .nav__mobile a { padding: 12px 0; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+
+  .experience__grid { grid-template-columns: 1fr; }
+  .experience__media { min-height: 320px; }
+
+  .services__row { grid-template-columns: 1fr 1fr; }
+
+  .cards { grid-template-columns: 1fr 1fr; }
+  .masonry { columns: 2; }
+  .t-grid { grid-template-columns: 1fr; gap: 40px; }
+  .foot__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .hero__cta { flex-direction: column; align-items: center; }
+  .hero__cta .btn { width: 100%; max-width: 320px; }
+  .services__row { grid-template-columns: 1fr; }
+  .cell { min-height: 300px; }
+  .cards { grid-template-columns: 1fr; }
+  .masonry { columns: 1; }
+  .foot__grid { grid-template-columns: 1fr; gap: 28px; }
+}
+</style>
+
+<!-- Runs immediately, no CDN dependency: enables reveal styles + image fade-in + failsafe -->
+<script>
+  document.documentElement.classList.add("js");
+  // Fade images in once they actually load (and don't get stuck if one errors)
+  function bindImages() {
+    var sel = ".experience__media img, .cell--img img, .card__media img, .masonry img";
+    document.querySelectorAll(sel).forEach(function (img) {
+      var done = function () { img.classList.add("is-loaded"); };
+      if (img.complete && img.naturalWidth) done();
+      else { img.addEventListener("load", done); img.addEventListener("error", done); }
+    });
+  }
+  if (document.readyState !== "loading") bindImages();
+  else document.addEventListener("DOMContentLoaded", bindImages);
+  // Failsafe: if Motion hasn't taken over within 2.5s (e.g. CDN blocked), reveal all content.
+  setTimeout(function () {
+    if (!document.documentElement.classList.contains("anim")) {
+      document.documentElement.classList.add("reveal-all");
+    }
+  }, 2500);
+</script>
+</head>
+<body>
+
+<!-- ─────────── NAV ─────────── -->
+<header class="nav">
+  <div class="nav__inner">
+    <nav class="nav__links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+    </nav>
+    <a href="#top" class="brand">SUMMER&nbsp;SPA</a>
+    <nav class="nav__links nav__links--right">
+      <a href="#testimonials">Stories</a>
+      <a href="#invite">Book</a>
+    </nav>
+    <button class="nav__toggle" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav__mobile" id="m">
+    <a href="#about" onclick="document.getElementById('m').classList.remove('open')">About</a>
+    <a href="#services" onclick="document.getElementById('m').classList.remove('open')">Services</a>
+    <a href="#projects" onclick="document.getElementById('m').classList.remove('open')">Recent Retreats</a>
+    <a href="#portfolio" onclick="document.getElementById('m').classList.remove('open')">Portfolio</a>
+    <a href="#testimonials" onclick="document.getElementById('m').classList.remove('open')">Stories</a>
+    <a href="#invite" onclick="document.getElementById('m').classList.remove('open')">Book</a>
+  </div>
+</header>
+
+<!-- ─────────── HERO ─────────── -->
+<section class="hero" id="top">
+  <div class="hero__bg">
+    <img class="hero__photo hero__photo--a" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1920&q=80" alt="Cliffside infinity pool overlooking the ocean" fetchpriority="high" />
+    <img class="hero__photo hero__photo--b" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" alt="Sunset over a tranquil beach" />
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__inner container">
+    <span class="eyebrow hero__eyebrow" data-hero>Luxury Spa &amp; Wellness Getaways · By the Sea</span>
+    <h1 class="hero__title" data-hero>The Art of<br/><span class="alt"><i>Relaxation</i></span></h1>
+    <p class="hero__lead" data-hero>A sanctuary by the sea — where curated rituals, thermal waters, and quiet luxury restore the body and still the mind.</p>
+    <div class="hero__cta" data-hero>
+      <a href="#invite" class="btn btn--solid">Book a Getaway</a>
+      <a href="#services" class="btn">Explore Treatments</a>
+    </div>
+  </div>
+  <a href="#about" class="hero__scroll">Scroll<span></span></a>
+</section>
+
+<!-- ─────────── EXPERIENCES (dark) ─────────── -->
+<section class="experience" id="about">
+  <div class="experience__grid">
+    <div class="experience__text reveal">
+      <h2>Customized<br/>Wellness<br/><i>Experiences</i></h2>
+      <p>Our wellness experts guide you through a curated selection of therapies — designed around your body, your breath, and a single intention: to feel entirely renewed.</p>
+    </div>
+    <div class="experience__media">
+      <img src="https://images.unsplash.com/photo-1532926381893-7542290edf1d?auto=format&fit=crop&w=1100&q=80" alt="Private soaking bath framed by nature" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── SERVICES GRID ─────────── -->
+<section class="services" id="services">
+  <div class="services__row" data-stagger>
+    <div class="cell cell--img"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=80" alt="Massage therapy" loading="lazy" /></div>
+    <div class="cell cell--text">
+      <span class="cell__num">01 — Body</span>
+      <h3>Massage Therapy</h3>
+      <p>A selection of massages to relieve muscle tension, promote circulation, and induce a deep, lasting sense of calm. You'll leave rejuvenated and refreshed.</p>
+    </div>
+    <div class="cell cell--img"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Facial treatment" loading="lazy" /></div>
+  </div>
+  <div class="services__row">
+    <div class="cell cell--text cell--alt">
+      <span class="cell__num">02 — Movement</span>
+      <h3>Yoga &amp; Breath</h3>
+      <p>Whether you favour an energetic Vinyasa flow or a restorative Yin, our beginner-friendly classes focus on mindful breathing to help you find an inner calm.</p>
+    </div>
+    <div class="cell cell--img"><img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=800&q=80" alt="Yoga by the window" loading="lazy" /></div>
+    <div class="cell cell--text">
+      <span class="cell__num">03 — Skin</span>
+      <h3>Spa Treatments</h3>
+      <p>From rejuvenating facials that leave your skin radiant to luxurious body scrubs and wraps that exfoliate and hydrate — each ritual is crafted to pamper.</p>
+    </div>
+  </div>
+  <div class="services__row" data-stagger>
+    <div class="cell cell--img"><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=800&q=80" alt="Hydrotherapy pool surrounded by greenery" loading="lazy" /></div>
+    <div class="cell cell--text cell--alt">
+      <span class="cell__num">04 — Thermal</span>
+      <h3>Thermal Therapy</h3>
+      <p>Unwind in our saunas, steam rooms, and hydrotherapy pools — designed to detoxify, rejuvenate, and invigorate the body and achieve a state of profound relaxation.</p>
+    </div>
+    <div class="cell cell--img"><img src="https://images.unsplash.com/photo-1583416750470-965b2707b355?auto=format&fit=crop&w=800&q=80" alt="Sauna interior" loading="lazy" /></div>
+  </div>
+</section>
+
+<!-- ─────────── RECENT PROJECTS / RETREATS ─────────── -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Recent Projects</span>
+      <h2>Retreats We've <i>Designed</i></h2>
+      <p>A glimpse of the seasonal getaways and signature wellness journeys we've curated for our guests this year.</p>
+    </div>
+    <div class="cards" data-stagger>
+      <article class="card">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=700&q=80" alt="Beachfront resort with palms and reflecting pool" loading="lazy" /></div>
+        <span class="card__tag">Summer · 5 Nights</span>
+        <h3>Coastal Sanctuary</h3>
+        <p>A sun-drenched escape blending ocean-side meditation, salt scrubs, and slow mornings.</p>
+        <a href="#invite" class="card__link">Explore</a>
+      </article>
+      <article class="card">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=80" alt="Misty forest at dawn" loading="lazy" /></div>
+        <span class="card__tag">Wellness · 3 Nights</span>
+        <h3>Forest Restoration</h3>
+        <p>Grounding forest-bathing, thermal circuits, and nourishing plant-based cuisine.</p>
+        <a href="#invite" class="card__link">Explore</a>
+      </article>
+      <article class="card">
+        <div class="card__media"><img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=700&q=80" alt="Golden hour glow ritual" loading="lazy" /></div>
+        <span class="card__tag">Couples · 2 Nights</span>
+        <h3>Golden Hour Glow</h3>
+        <p>A radiant duo ritual of facials, aromatherapy massage, and rooftop sunsets.</p>
+        <a href="#invite" class="card__link">Explore</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── PORTFOLIO ─────────── -->
+<section class="section portfolio" id="portfolio">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Moments of <i>Stillness</i></h2>
+      <p>A visual portfolio of our spaces, rituals, and the quiet beauty woven into every detail.</p>
+    </div>
+    <div class="masonry" data-stagger>
+      <figure><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=700&q=80" alt="Hot stone massage with orchids" loading="lazy" /><figcaption>Hot Stone Therapy</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1591343395082-e120087004b4?auto=format&fit=crop&w=700&q=80" alt="Outdoor signature massage" loading="lazy" /><figcaption>Signature Massage</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=700&q=80" alt="Aromatherapy oil ritual" loading="lazy" /><figcaption>Botanical Oils</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1556760544-74068565f05c?auto=format&fit=crop&w=700&q=80" alt="Massage oils by candlelight" loading="lazy" /><figcaption>Evening Rituals</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1620733723572-11c53f73a416?auto=format&fit=crop&w=700&q=80" alt="Reed diffuser and folded towels" loading="lazy" /><figcaption>Quiet Corners</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80" alt="Towel, lotion and fresh tulips" loading="lazy" /><figcaption>The Little Details</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── TESTIMONIALS ─────────── -->
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    <div class="section__head reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2>Words From Our <i>Guests</i></h2>
+    </div>
+    <div class="t-grid" data-stagger>
+      <blockquote class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I arrived exhausted and left feeling like a softer, lighter version of myself. The most restorative three days I've ever spent."</p>
+        <div class="who">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Elena" />
+          <div><div class="name">Elena Marchetti</div><div class="role">Coastal Sanctuary</div></div>
+        </div>
+      </blockquote>
+      <blockquote class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Every detail was considered — the scent of the rooms, the warmth of the stones, the silence. Pure, unhurried luxury."</p>
+        <div class="who">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="James" />
+          <div><div class="name">James Okafor</div><div class="role">Forest Restoration</div></div>
+        </div>
+      </blockquote>
+      <blockquote class="t-card">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"We came for our anniversary and left already planning our return. The thermal circuit at sunset is unforgettable."</p>
+        <div class="who">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80" alt="Priya" />
+          <div><div class="name">Priya &amp; Daniel</div><div class="role">Golden Hour Glow</div></div>
+        </div>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── INVITE / CTA ─────────── -->
+<section class="invite" id="invite">
+  <div class="container reveal">
+    <h2>An Invitation to <i>Indulge</i></h2>
+    <p>Whether you're seeking a moment of solitude, a revitalizing treatment, or a wellness retreat with loved ones — your escape awaits at Summer Spa Getaways.</p>
+    <a href="mailto:hello@summerspa.co" class="btn btn--solid">Book Now</a>
+  </div>
+</section>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer>
+  <div class="container">
+    <div class="foot__grid" data-stagger>
+      <div>
+        <div class="foot__brand">SUMMER SPA</div>
+        <p style="color:var(--on-dark-soft);font-size:14px;margin-top:16px;max-width:30ch;">Luxury spa &amp; wellness getaways. The art of relaxation, by the sea.</p>
+      </div>
+      <div class="foot__col">
+        <h4>Explore</h4>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Recent Retreats</a>
+        <a href="#portfolio">Portfolio</a>
+      </div>
+      <div class="foot__col">
+        <h4>Visit</h4>
+        <p>122 Shoreline Drive</p>
+        <p>Vancouver, BC</p>
+        <p>Open daily · 8am – 9pm</p>
+      </div>
+      <div class="foot__col">
+        <h4>Connect</h4>
+        <a href="mailto:hello@summerspa.co">hello@summerspa.co</a>
+        <a href="tel:+16045550199">+1 604 555 0199</a>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Summer Spa Getaways</span>
+      <span>Crafted for stillness</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+import { animate, inView, scroll, stagger } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
+
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ════════════ MOTION (Framer-Motion-style springs) ════════════ */
+const ease = [0.16, 1, 0.3, 1];
+const root = document.documentElement;
+
+// Motion is live — take ownership of reveals (cancels the CSS failsafe path).
+root.classList.add("anim");
+
+if (reduced) {
+  // Honour reduced-motion: just show everything, no movement.
+  root.classList.add("reveal-all");
+} else {
+  // 1 ─ Hero entrance: staggered spring-style reveal with a soft blur-in
+  animate(
+    "[data-hero]",
+    { opacity: [0, 1], y: [40, 0], filter: ["blur(8px)", "blur(0px)"] },
+    { duration: 1, delay: stagger(0.12, { start: 0.25 }), easing: ease }
+  );
+
+  // 2 ─ Single elements (section headings, standalone blocks) fade up once on enter
+  inView(".reveal", (info) => {
+    animate(info.target, { opacity: [0, 1], y: [40, 0] }, { duration: 0.9, easing: ease });
+  }, { amount: 0.2 });
+
+  // 3 ─ Grids (cards, services rows, gallery, testimonials, footer) reveal their
+  //     children in a coordinated stagger when the group scrolls into view
+  inView("[data-stagger]", (info) => {
+    const kids = info.target.querySelectorAll(":scope > *");
+    animate(kids, { opacity: [0, 1], y: [44, 0] },
+      { duration: 0.8, delay: stagger(0.1), easing: ease });
+  }, { amount: 0.15 });
+
+  // 4 ─ Scroll-linked parallax drift on the dark-band image
+  const expImg = document.querySelector(".experience__media img");
+  if (expImg) {
+    try {
+      scroll(animate(expImg, { y: ["-8%", "8%"] }, { easing: "linear" }),
+        { target: document.querySelector(".experience"), offset: ["start end", "end start"] });
+    } catch (e) { /* parallax is optional */ }
+  }
+
+  // 5 ─ 3D pointer tilt on cards & service imagery (hover-capable devices only)
+  if (window.matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".card, .cell--img").forEach((el) => {
+      el.addEventListener("pointerenter", () => { el.style.transition = "none"; });
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `rotateY(${px * 7}deg) rotateX(${-py * 7}deg) translateZ(12px)`;
+      });
+      el.addEventListener("pointerleave", () => {
+        el.style.transition = "transform .55s cubic-bezier(.16,1,.3,1)";
+        el.style.transform = "";
+      });
+    });
+  }
+}
+</script>
+</body>
+</html>
